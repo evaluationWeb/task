@@ -94,9 +94,9 @@ class UserRepository
     /**
      * Méthode qui retourne un objet User ou null
      * @param User Objet User
-     * @return User retourne on objet User depuis l'email assigné à l'objet
+     * @return User|null retourne l'utilisateur correspondant à l'email, ou null
      */
-    public function findUserByEmail(User $user): User
+    public function findUserByEmail(User $user): ?User
     {
         try {
             //Récupération de la valeur de name (category)
@@ -110,13 +110,26 @@ class UserRepository
             //exécuter la requête
             $req->execute();
 
-            $req->setFetchMode(\PDO::FETCH_CLASS, User::class);
-            //récupérer le resultat
-            $user = $req->fetch();
+            $data = $req->fetch(\PDO::FETCH_ASSOC);
+            if ($data === false) {
+                return null;
+            }
 
-            //hydratation des droits grants
-            return $this->hydrateGrantsUser($user);
-            //return $user;
+            $foundUser = new User();
+            $foundUser->setIdUser($data['idUser']);
+            $foundUser->setFirstname($data['firstname']);
+            $foundUser->setLastname($data['lastname']);
+            $foundUser->setPassword($data['password']);
+            $foundUser->setImg($data['img']);
+            $foundUser->setEmail($data['email']);
+
+            if ($data['grants'] !== null && $data['grants'] !== '') {
+                foreach (explode(',', $data['grants']) as $grant) {
+                    $foundUser->addGrant($grant);
+                }
+            }
+
+            return $foundUser;
         } catch (\Exception $e) {
             throw new \Exception($e->getMessage());
         }
@@ -236,21 +249,4 @@ class UserRepository
         }
     }
 
-    /**
-     * Méthode qui hydrate les droits d'un User
-     * @param objet User $user
-     * @return User 
-     */
-    private function hydrateGrantsUser(object $user) : User {
-        //test si les droits ne sont pas vides
-        if (!empty($user->grants)) {
-            //hydratation des droits grants
-            $grants = $user->grants;
-            $grants = explode(",",$grants);
-            foreach($grants as $grant) {
-                $user->addGrant($grant);
-            } 
-        }
-        return $user;
-    }
 }
