@@ -80,7 +80,7 @@ class UserController
             }
         }
 
-        include_once "App/View/viewRegisterUser.php";
+        include_once "src/View/viewRegisterUser.php";
     }
 
     /**
@@ -128,7 +128,7 @@ class UserController
                header("Refresh:2; url=" . $base . "/login");
             }
         }
-        include_once "App/View/viewConnexion.php";
+        include_once "src/View/viewConnexion.php";
     }
 
     /**
@@ -158,7 +158,7 @@ class UserController
         $userConnected = $this->userRepository->findUserByEmail($user);
 
         //Retourne la vue HTML
-        include_once "App/View/viewUserProfil.php";
+        include_once "src/View/viewUserProfil.php";
     }
 
     /**
@@ -216,7 +216,7 @@ class UserController
                  header("Refresh:2; url=" . $base . "/user/update/password");
             }
         }
-        include_once "App/View/viewModifyPassword.php";
+        include_once "src/View/viewModifyPassword.php";
     }
 
     /**
@@ -260,7 +260,7 @@ class UserController
             }
         }
 
-        include_once "App/View/viewModifyImage.php";
+        include_once "src/View/viewModifyImage.php";
     }
 
     /**
@@ -314,7 +314,7 @@ class UserController
             $oldUserInfo = $this->userRepository->findUserByEmail($user);
         }
 
-        include_once "App/View/viewModifyUserProfil.php";
+        include_once "src/View/viewModifyUserProfil.php";
     }
 
     /**
@@ -352,7 +352,7 @@ class UserController
                 header("Refresh:2; url=" . BASE_URL . "");
             }
         }
-        include_once "App/View/viewRecoverPassword.php";
+        include_once "src/View/viewRecoverPassword.php";
     }
 
     /**
@@ -413,6 +413,6 @@ class UserController
         else {
             header("Location:" . BASE_URL . "");
         }
-        include_once "App/View/viewRegeneratePassword.php";
+        include_once "src/View/viewRegeneratePassword.php";
     }
 }

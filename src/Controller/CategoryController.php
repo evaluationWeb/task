@@ -30,7 +30,7 @@ class CategoryController
         }
         //tableau des catégories
         $categories = $this->categoryRepository->findAllCategory();
-        include "App/View/viewAllCategory.php";
+        include "src/View/viewAllCategory.php";
     }
 
     public function addCategory()
@@ -62,7 +62,7 @@ class CategoryController
             }
         }
 
-        include "App/View/viewAddCategory.php";
+        include "src/View/viewAddCategory.php";
     }
 
     public function removeCategory()
@@ -109,6 +109,6 @@ class CategoryController
             //récupération de la précédente valeur de la catégorie
             $cat = $this->categoryRepository->findCategory($id);
         }
-        include "App/View/viewModifyCategory.php";
+        include "src/View/viewModifyCategory.php";
     }
 }

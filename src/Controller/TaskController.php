@@ -55,7 +55,7 @@ class TaskController {
                 $message = "Veuillez remplir tous les champs du formulaire";
             }
         }
-        include_once "App/View/viewAddTask.php";
+        include_once "src/View/viewAddTask.php";
     }
 
     public function showAllTask() {
@@ -65,7 +65,7 @@ class TaskController {
         $tasks = $this->taskRepository->findAllTask($user);
         //dd($tasks);
         //retourner la vue
-        include_once "App/View/viewAllTask.php";
+        include_once "src/View/viewAllTask.php";
     }
 
     public function modifyTask() {
@@ -108,7 +108,7 @@ class TaskController {
             $task = $this->taskRepository->findTaskById($id);
            
         }
-        include_once "App/View/viewModifyTask.php";
+        include_once "src/View/viewModifyTask.php";
     }
 
     public function terminateTask() {
