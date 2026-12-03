@@ -11,7 +11,7 @@
 
 <body>
     <header class="container-fluid">
-        <?php include "App/View/components/navbar.php"; ?>
+        <?php include "src/View/components/navbar.php"; ?>
     </header>
     <main class="container-fluid">
     <article>

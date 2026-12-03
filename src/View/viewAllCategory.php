@@ -15,7 +15,7 @@
 
         use App\Utils\Tools;
 
-        include "App/View/components/navbar.php";
+        include "src/View/components/navbar.php";
         ?>
     </header>
     <main class="container-fluid">

@@ -51,7 +51,7 @@ class UserController
                         //nouveau nom 
                         $newImgName = uniqid("user") . $firstname . $lastname . "." . $format;
                         //enregistrement de l'image
-                        move_uploaded_file($tmp, ".." . $base . "/public/image/" . $newImgName);
+                        move_uploaded_file($tmp, "./public/image/" . $newImgName);
                         //set name de l'image
                         $user->setImg($newImgName);
                     } else {
@@ -244,7 +244,7 @@ class UserController
                 $userConnected = $this->userRepository->findUserByEmail($user);
                 $newImgName = uniqid("user") . $userConnected->getFirstname() . $userConnected->getLastname() . "." . $format;
                 //enregistrement de l'image
-                move_uploaded_file($tmp, ".." . BASE_URL . "/public/image/" . $newImgName);
+                move_uploaded_file($tmp, "./public/image/" . $newImgName);
                 //set de l'image
                 $user->setImg($newImgName);
                 //update du compte en BDD
