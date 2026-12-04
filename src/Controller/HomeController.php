@@ -49,7 +49,7 @@ class HomeController
         HTML;
 
         //3 Destinataire de l'email (même que le compte configuré)
-        $receiver = SMTP_LOGIN;
+        $receiver = $_ENV["SMTP_LOGIN"];
 
         try {
 

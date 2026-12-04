@@ -93,7 +93,7 @@ class UserRepository
 
     /**
      * Méthode qui retourne un objet User ou null
-     * @param User Objet User
+     * @param User User
      * @return User|null retourne l'utilisateur correspondant à l'email, ou null
      */
     public function findUserByEmail(User $user): ?User
@@ -137,7 +137,7 @@ class UserRepository
 
         /**
      * Méthode qui met à jour le mot de passe du compte en BDD
-     * @param User Objet User
+     * @param User User
      * @return void
      */
     public function updatePassword(User $user)
@@ -157,7 +157,7 @@ class UserRepository
 
     /**
      * Méthode qui met à jour l'image de profil
-     * @param User Objet User
+     * @param User User
      * @return void
      */
     public function updateImage(User $user)

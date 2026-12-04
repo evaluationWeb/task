@@ -18,7 +18,7 @@ class TaskRepository
 
     /** 
      * Ajouter une tache avec son auteur en BDD et les catégories
-     * @param Task Objet Task
+     * @param Task Task
      * @return Task retourne une tache
      */
     public function saveTask(Task $task): Task
@@ -275,7 +275,7 @@ class TaskRepository
 
     /**
      * Méthode qui récupérer toute les taches hydratées
-     * @param Task $task
+     * @param User $user
      * @return array<Task>
      */
     public function findAllTaskHydrate(User $user): array

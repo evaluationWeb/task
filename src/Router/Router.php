@@ -124,8 +124,8 @@ class Router
         //test si l'url posséde une route sinon on renvoi à la racine
         $path = $url['path'] ??  '/';
         //Test si la BASE_URL est /
-        if (BASE_URL != "/") {
-            $path = substr($path, strlen(BASE_URL));
+        if (getenv('BASE_URL') != "/") {
+            $path = substr($path, strlen(getenv('BASE_URL')));
         }
         $this->path = $path;
     }

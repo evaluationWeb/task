@@ -25,7 +25,7 @@ class CategoryController
             //Récupération et sanitize du message
             $message = Tools::sanitize($_GET["message"]);
             //refresh de la page au bout de 1 seconde et demie
-            $base = (BASE_URL === "/") ? "" : BASE_URL;
+            $base = $_ENV['BASE_URL'] === "/" ? "" : $_ENV['BASE_URL'];
             header("Refresh:4; url=" . $base . "/category/all");
         }
         //tableau des catégories
@@ -51,7 +51,7 @@ class CategoryController
                 if (!$this->categoryRepository->isCategoryByNameExist($category)) {
                     //ajouter la category en BDD
                     $this->categoryRepository->saveCategory($category);
-                    $base = (BASE_URL === "/") ? "" : BASE_URL;
+                    $base = $_ENV['BASE_URL'] === "/" ? "" : $_ENV['BASE_URL'];
                     //redirection vers la liste des categories avec un paramètre GET
                     header("Location: " . $base . "/category/all?message=La category " . $name . " a été ajouté en BDD");
                 } else {
@@ -67,7 +67,7 @@ class CategoryController
 
     public function removeCategory()
     {   
-        $base = (BASE_URL === "/") ? "" : BASE_URL;
+        $base = $_ENV['BASE_URL'] === "/" ? "" : $_ENV['BASE_URL'];
         if (isset($_GET["id"])) {
             $id = Tools::sanitize($_GET["id"]);
             $this->categoryRepository->deleteCategory($id);
@@ -79,7 +79,7 @@ class CategoryController
     
     public function modifyCategory()
     {
-        $base = (BASE_URL === "/") ? "" : BASE_URL;
+        $base = $_ENV['BASE_URL'] === "/" ? "" : $_ENV['BASE_URL'];
         //test si le formulaire est submit
         if (isset($_POST["submit"])) {
             //Test si le champ est vide

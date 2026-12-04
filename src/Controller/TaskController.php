@@ -69,7 +69,7 @@ class TaskController {
     }
 
     public function modifyTask() {
-        $base = (BASE_URL === "/") ? "" : BASE_URL;
+        $base = ($_ENV["BASE_URL"] === "/") ? "" : $_ENV["BASE_URL"];
         $categories = $this->categoryRepository->findAllCategory();
         $id = Tools::sanitize($_POST["id"]);
         
@@ -112,7 +112,7 @@ class TaskController {
     }
 
     public function terminateTask() {
-        $base = (BASE_URL === "/") ? "" : BASE_URL;
+        $base = ($_ENV["BASE_URL"] === "/") ? "" : $_ENV["BASE_URL"];
         if (isset($_POST["valider"])) {
             $idTask = Tools::sanitize($_POST["id"]);
             $task = new Task();

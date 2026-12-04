@@ -47,7 +47,7 @@ class CategoryRepository
     }
     /**
      * Méthode qui retourne toutes les categories de la BDD
-     * @return array[Category] retourne un tableau de Category
+     * @return array retourne un tableau de Category
      */
     public function findAllCategory(): array
     {
@@ -140,7 +140,7 @@ class CategoryRepository
 
     /**
      * Méthode qui retourne une Category depuis son name
-     * @param Category Objet Category
+     * @param Category Category
      * @return Category | stdClass | null retourne une Category si elle existe
      */
     public function findCategoryByName(Category $category): null | Category

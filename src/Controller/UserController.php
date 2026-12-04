@@ -13,10 +13,12 @@ class UserController
 
     private readonly EmailService $emailService;
 
+    private readonly string $base;
     public function __construct()
     {
         $this->userRepository = new UserRepository();
         $this->emailService = new EmailService();
+        $this->base = ($_ENV["BASE_URL"] === "/") ? "" : $_ENV["BASE_URL"];
     }
 
     /**
@@ -25,7 +27,6 @@ class UserController
      */
     public function addUser()
     {
-        $base = (BASE_URL === "/") ? "" : BASE_URL;
         $message = "";
         //Test si le formulaire est submit
         if (isset($_POST["submit"])) {
@@ -68,15 +69,15 @@ class UserController
                     $this->userRepository->saveUser($user);
                     //Message et redirection
                     $message = "Le compte : " . $user->getEmail() . " a été ajouté en BDD";
-                    header("Refresh:2; url=" . $base ."/register");
+                    header("Refresh:2; url=" . $this->base ."/register");
                 } else {
 
                     $message = "Le compte existe déja";
-                    header("Refresh:2; url=" . $base . "/register");
+                    header("Refresh:2; url=" . $this->base . "/register");
                 }
             } else {
                 $message = "Veuillez remplir tous les champs";
-                header("Refresh:2; url=" . $base . "/register");
+                header("Refresh:2; url=" . $this->base . "/register");
             }
         }
 
@@ -89,7 +90,6 @@ class UserController
      */
     public function connexion()
     {
-        $base = (BASE_URL === "/") ? "" : BASE_URL;
         $message = "";
         if (isset($_POST["submit"])) {
             if (!empty($_POST["email"]) && !empty($_POST["password"])) {
@@ -113,19 +113,19 @@ class UserController
                         //récupération de la liste de droits
                         $_SESSION["grant"] = $userConnected->getGrant();
                         //redirection vers accueil connecté
-                        header('Location: ' . BASE_URL);
+                        header('Location: ' . $this->base);
                         return;
                     } else {
                         $message = "Les informations de connexion ne sont pas correctes";
-                        header("Refresh:2; url=" . $base . "/login");
+                        header("Refresh:2; url=" . $this->base . "/login");
                     }
                 } else {
                     $message = "Les informations de connexion ne sont pas correctes";
-                    header("Refresh:2; url=" . $base . "/login");
+                    header("Refresh:2; url=" . $this->base . "/login");
                 }
             } else {
                 $message = "Veuillez remplir les champs";
-               header("Refresh:2; url=" . $base . "/login");
+               header("Refresh:2; url=" . $this->base . "/login");
             }
         }
         include_once "src/View/viewConnexion.php";
@@ -138,7 +138,7 @@ class UserController
     public function deconnexion()
     {
         session_destroy();
-        header('Location: ' . BASE_URL . '');
+        header('Location: ' . $_ENV["BASE_URL"] . '');
     }
 
     /**
@@ -168,7 +168,6 @@ class UserController
      */
     public function modifyPassword()
     {   
-        $base = (BASE_URL === "/") ? "" : BASE_URL;
         //Test si le formulaire est soumis
         if (isset($_POST["submit"])) {
             //Test si tous les champs sont remplis
@@ -198,22 +197,22 @@ class UserController
                             //mise à jour du mot de passe
                             $this->userRepository->updatePassword($user);
                             $message = "Le mot de passe à été mis à jour";
-                            header("Refresh:2; url=" .  $base ."/logout");
+                            header("Refresh:2; url=" .  $this->base ."/logout");
                         } else {
                             $message = "L'ancien mot de passe est incorrect";
-                            header("Refresh:2; url=" . $base . "/user/update/password");
+                            header("Refresh:2; url=" . $this->base . "/user/update/password");
                         }
                     } else {
                         $message = "Le compte n'existe pas";
-                        header("Refresh:2; url=" .  $base ."/logout");
+                        header("Refresh:2; url=" .  $this->base ."/logout");
                     }
                 } else {
                     $message = "Les 2 nouveaux mots de passe ne correspondent pas";
-                    header("Refresh:2; url=" . $base . "/user/update/password");
+                    header("Refresh:2; url=" . $this->base . "/user/update/password");
                 }
             } else {
                 $message = "Veuillez remplir tous les champs du formulaire";
-                 header("Refresh:2; url=" . $base . "/user/update/password");
+                 header("Refresh:2; url=" . $this->base . "/user/update/password");
             }
         }
         include_once "src/View/viewModifyPassword.php";
@@ -226,7 +225,6 @@ class UserController
      */
     public function modifyImage()
     {
-        $base = (BASE_URL === "/") ? "" : BASE_URL;
         //test si le formulaire est soumis
         if (isset($_POST["submit"])) {
             //test si l'image existe
@@ -253,10 +251,10 @@ class UserController
                 $_SESSION["img"] = $newImgName;
                 //message de confirmation et redirection
                 $message = "Image mise à jour";
-                header("Refresh:1; url=" . $base . "/user/profil");
+                header("Refresh:1; url=" . $this->base . "/user/profil");
             } else {
                 $message = "Veuillez sélectionner une image";
-                header("Refresh:2; url=" . $base . "/user/update/img");
+                header("Refresh:2; url=" . $this->base . "/user/update/img");
             }
         }
 
@@ -270,7 +268,6 @@ class UserController
      */
     public function modifyInfo()
     {
-        $base = (BASE_URL === "/") ? "" : BASE_URL;
         //Test si le formulaire est submit
         if (isset($_POST["submit"])) {
             $user = new User();
@@ -289,7 +286,7 @@ class UserController
                 if ($email != $oldEmail && $this->userRepository->isUserByEmailExist($user)) {
 
                     $message = "Attention l'email existe déja en BDD";
-                    header("Refresh:1; url=" . $base . "/user/profil");
+                    header("Refresh:1; url=" . $this->base . "/user/profil");
                 } else {
                     //set du prénon et du nom
                     $user->setFirstname($firstname);
@@ -301,11 +298,11 @@ class UserController
                     $oldUserInfo = $this->userRepository->findUserByEmail($user);
                     //Message de confirmation et redirection
                     $message = "Le compte a été mis à jour";
-                    header("Refresh:1; url=" . $base . "/user/profil");
+                    header("Refresh:1; url=" . $this->base . "/user/profil");
                 }
             } else {
                 $message = "Veuillez renseigner tous les champs";
-                header("Refresh:1; url=" . $base . "/user/update/info");
+                header("Refresh:1; url=" . $this->base . "/user/update/info");
             }
         } else {
             $user = new User();
@@ -324,7 +321,6 @@ class UserController
      */
     public function recoverPassword()
     {
-        $base = (BASE_URL === "/") ? "" : BASE_URL;
         //Test si le fomulaire est soumis
         if (isset($_POST["submit"])) {
             //Test si l'email est renseigné
@@ -335,7 +331,7 @@ class UserController
                 $date = new \DateTimeImmutable();
                 $dateValidity = $date->getTimestamp();
                 $hashEmail = md5($email);
-                $link = DOMAIN . $base . "/user/password/generate?email=$hashEmail&validity=$dateValidity";
+                $link = $_ENV['DOMAIN'] . $this->base . "/user/password/generate?email=$hashEmail&validity=$dateValidity";
                 //composants de l'email à envoyer
                 $receiver = $email;
                 $subject = "Recuperation du password";
@@ -349,7 +345,7 @@ class UserController
                 //envoi de l'email
                 $this->emailService->sendMail($receiver, $subject, $body);
                 $message = "envoi d'un email pour re créer votre mot de passe";
-                header("Refresh:2; url=" . BASE_URL . "");
+                header("Refresh:2; url=" . $this->base . "");
             }
         }
         include_once "src/View/viewRecoverPassword.php";
@@ -361,7 +357,6 @@ class UserController
      */
     public function regeneratePassword()
     {
-         $base = (BASE_URL === "/") ? "" : BASE_URL;
         //test si les paramètres GET existent
         if (isset($_GET["email"]) && isset($_GET["validity"])) {
             //Nettoyage du hash de l'email (GET)
@@ -393,25 +388,25 @@ class UserController
                             $this->userRepository->updateForgotPassword($user);
                             //Message de confirmation et redirection
                             $message = "Le mot de passe à été modifié";
-                            header("Refresh:2; url=" . $base . "/login");
+                            header("Refresh:2; url=" . $this->base . "/login");
                         }
                         //Sinon on arrête
                         else {
                             $message = "L'email n'est pas valide";
-                            header("Refresh:2; url=" . BASE_URL . "");
+                            header("Refresh:2; url=" . $this->base . "");
                         }
                     }
                     //Sinon la date est dépassée
                     else {
                         $message = "Le temps est dépassé refaire la demande";
-                        header("Refresh:2; url=" . BASE_URL . "");
+                        header("Refresh:2; url=" . $this->base . "");
                     }
                 }
             }
         }
         //Sinon redirige vers l'accueil
         else {
-            header("Location:" . BASE_URL . "");
+            header("Location:" . $this->base . "");
         }
         include_once "src/View/viewRegeneratePassword.php";
     }

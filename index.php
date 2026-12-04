@@ -1,8 +1,12 @@
 <?php
 //importer les ressources
-include "./env.php";
+
 
 include "./vendor/autoload.php";
+
+//Récupération des variables d'environnement
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+$dotenv->load();
 
 //importer les classes du router
 use App\Router\Router;
