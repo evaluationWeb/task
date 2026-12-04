@@ -28,13 +28,13 @@ jobs:
     steps:
       # Récupération du code du repository
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       # Installation de php + composer
       - name: Setup PHP CLI (Composer & outils)
         uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.2"
+          php-version: "8.5"
           extensions: mbstring, intl, pdo_mysql, sodium, zip
           coverage: none
       
@@ -109,20 +109,4 @@ jobs:
       # Cypress Actions
       - name: Test Cypress
         uses: cypress-io/github-action@v6
-      # Deploy
-      - name: Execute remote SSH commands using password
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          password: ${{ secrets.SSH_PASSWORD }}
-          port: ${{ secrets.SSH_PORT }}
-          script: |
-            ls -al
-            cd public_html/task
-            git init
-            git remote add origin https://github.com/evaluationWeb/task.git
-            git pull origin main
-            php composer.phar install
-            touch pull.txt
-            echo "pull ok"
+      
