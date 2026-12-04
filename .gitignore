@@ -1,4 +1,6 @@
 task.code-workspace
+/.env
+/.env.dev
 env.php
 /vendor/
 composer.lock
