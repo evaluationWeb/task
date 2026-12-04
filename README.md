@@ -1,4 +1,4 @@
-# task
+## Installation et configuration du projet
 ![CI](https://github.com/evaluationWeb/task/actions/workflows/cypress.yml/badge.svg?branch=test)
 
 Ce site est un projet d'exercice de cours d'une TODO List en PHP POO.
@@ -24,8 +24,8 @@ https://github.com/evaluationWeb/task/archive/refs/tags/v5.zip
 Lien de téléchargement de Pico CSS :
 [pico css](https://picocss.com/)
 
-- 1 Cloner le repository.
-- 2 Créer à la racine un fichier **env.php**
+### 1 Cloner le repository.
+### 2 Créer à la racine un fichier **env.php**
 avec une struture similaire :
 ```php
 <?php
@@ -37,21 +37,22 @@ avec une struture similaire :
 ```
 Remplacer par vos propres valeurs (BDD et racine du projet)
 
-- 3 Editer le fichier **.htaccess** et remplacer le chemin par votre dossier racine
+### 3 Editer le fichier `.htaccess` et remplacer le chemin par votre dossier racine
 dans **RewriteBase /dossier**
-C'est le dossier racine de votre projet dans **htdocs** ou **www**
-- 4 Saisir la commande suivante dans un terminal :
+C'est le dossier racine de votre projet dans `htdocs` ou `www`
+
+### 4 Saisir la commande suivante dans un terminal :
 ```sh
 composer install
 ```
-- 5 Mise en place de l'envoi d'email
+### 5 Mise en place de l'envoi d'email
 
-Saisir la commande suivante pour télécharger la librairie (si elle n'est pas déja installée)
+Saisir la commande suivante pour télécharger `phpmailer` (si elle n'est pas déja installée)
 ```sh
 composer require phpmailer/phpmailer
 ```
 
-- 6 Editer la configuration du projet (env.php) comme ci-dessous :
+### 6 Editer la configuration du projet `env.php` comme ci-dessous :
 ```php
     const SMTP_SERVER = "url du serveur SMTP";
     const SMTP_PORT = "numéro de port du serveur SMTP par ex :485 ou 587";
@@ -62,32 +63,31 @@ composer require phpmailer/phpmailer
 
 **NB** : Faites des recherches pour la configuration adaptée à votre **service de messagerie Email**.
 
-- 7 si votre configuration est correcte vous pouvez tester l'envoi d'un email avec : 
+### 7 si votre configuration est valide vous pouvez tester l'envoi d'un email avec : 
 
-La route suivante : 
+**La route suivante** : 
 
 http://localhost/dossier_de_votre_projet/test/email
 
-```txt
 Elle va envoyer un email à votre boite (config SMTP)
 Vous pourez voir les logs de l'envoi du mail 
 de la configuration de :
 
+```php
 $this->mail->SMTPDebug = SMTP::DEBUG_SERVER;
-Dans la méthode config du service
-
-Si vous voulez désactiver les logs passer la valeur à :
-SMTP::DEBUG_OFF
 ```
-- 8 **Update du système de routing** avec les classes **Router / Route**
+Dans la méthode `config()` du service
+Si vous voulez désactiver les logs passer la valeur à :
+`SMTP::DEBUG_OFF`
+### 8 Update du système de routing avec les classes `Router` / `Route`
 
-- 9 Créer une nouvelle route dans **index.php**
+### 9 Créer une nouvelle route dans `index.php`
 
-**Mise à jour majeure** :
+## Mise à jour majeure :
 
-Ajout d'un Système de gestion des droits sur les routes
+Mise en place d'un Système de gestion des autorisations `Grants` dans la déclaration des `routes`
 
-Exemple :
+**Exemple** :
 ```php
 //le constructeur prend les paramètres suivants :
 //1 le chemin de la route (après http://localhost/dossier_projet)
