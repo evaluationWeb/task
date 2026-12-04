@@ -58,8 +58,19 @@ jobs:
           const BASE_URL = "/";
           PHP
 
+      - name: Démarrer PHP et attendre la réponse HTTP
+        run: |
+          nohup php -S 127.0.0.1:8000 > "$RUNNER_TEMP/php-e2e.log" 2>&1 &
+          curl --noproxy '*' --fail --silent --show-error --max-time 3 \
+            --retry 15 --retry-all-errors --retry-delay 1 \
+            http://127.0.0.1:8000/ > /dev/null
+
       - name: Lancer Cypress
         uses: cypress-io/github-action@v6
-        with:
-          start: php -S 127.0.0.1:8000
-          wait-on: 'http://127.0.0.1:8000/'
+
+      - name: Afficher le journal PHP en cas d'échec
+        if: failure()
+        run: |
+          if [ -f "$RUNNER_TEMP/php-e2e.log" ]; then
+            tail -n 100 "$RUNNER_TEMP/php-e2e.log"
+          fi
