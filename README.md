@@ -1,5 +1,5 @@
 ## Installation et configuration du projet
-![CI](https://github.com/evaluationWeb/task/actions/workflows/cypress.yml/badge.svg?branch=test)
+[![E2E avec MySQL, PHP et Cypress](https://github.com/evaluationWeb/task/actions/workflows/cypress.yml/badge.svg?branch=feat%2Fdocker)](https://github.com/evaluationWeb/task/actions/workflows/cypress.yml)
 
 Ce site est un projet d'exercice de cours d'une TODO List en PHP POO.
 Le repository contient les corrections de celui-ci.
