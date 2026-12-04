@@ -35,7 +35,11 @@ services:
       - db_data:/var/lib/mysql
       - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$$MYSQL_PASSWORD" mysql --host=127.0.0.1
+          --user="$$MYSQL_USER" --database="$$MYSQL_DATABASE" --execute="SELECT 1"
       interval: 10s
       timeout: 5s
       retries: 5
